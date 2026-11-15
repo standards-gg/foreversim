@@ -20,7 +20,7 @@ import { useActivateTab } from '@features/hooks/useActivateTab';
 import { BulkGearImporterDialog } from '@features/import-export';
 import { ItemSpec } from '@generated/proto/common';
 import i18n from '@i18n/config';
-import { REPO_RELEASES_URL } from '@sim/constants/other';
+import { LOCAL_SIM_DOWNLOAD, REPO_RELEASES_URL } from '@sim/constants/other';
 import { useSimHost } from '@sim/context/SimHostContext';
 import { useSimReady } from '@sim/hooks/useSimReady';
 import { Button } from '@ui-kit/Button';
@@ -105,7 +105,7 @@ export const BulkTabBody = () => {
 									) : (
 										<>
 											<BulkTabActionsView
-												showNativeDownload={ready && host.sim.isNative === false}
+												showNativeDownload={LOCAL_SIM_DOWNLOAD && ready && host.sim.isNative === false}
 												onImportBags={() => setImportOpen(true)}
 												onImportFavorites={() =>
 													addBulkItems(
