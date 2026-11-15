@@ -3,6 +3,7 @@ import { IterationsPicker } from '@features/results/components/IterationsPicker'
 import { SimResultsPanel } from '@features/results/components/SimResultsPanel';
 import { SimulateAction } from '@features/results/components/SimulateAction';
 import { StatWeightsAction } from '@features/stat-weights/components/StatWeightsAction';
+import { LOCAL_SIM_DOWNLOAD } from '@sim/constants/other';
 import { useSimStatus } from '@sim/hooks/useSimStatus';
 import type { Sim } from '@sim/sim';
 import { ButtonGroup } from '@ui-kit/ButtonGroup';
@@ -50,7 +51,7 @@ export const SimRunCard = ({ host, sim }: SimRunCardProps) => {
 							results={host.raidSimResultsManager}
 							onOpenBreakdown={runs ? () => activateTab(RESULTS_TAB_ID) : undefined}
 						/>
-						<NoticeNativeSim />
+						{LOCAL_SIM_DOWNLOAD && <NoticeNativeSim />}
 					</>
 				)}
 			</RunCard>

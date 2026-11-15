@@ -1,5 +1,5 @@
 import i18n from '@i18n/config';
-import { ISSUES_REPO, REPO_CHOOSE_NEW_ISSUE_URL, REPO_RELEASES_URL, SOCIALS } from '@sim/constants/other';
+import { ISSUES_REPO, LOCAL_SIM_DOWNLOAD, REPO_CHOOSE_NEW_ISSUE_URL, REPO_RELEASES_URL, SOCIALS } from '@sim/constants/other';
 import { useOutdatedNativeSim } from '@sim/hooks/useOutdatedNativeSim';
 import type { Sim } from '@sim/sim';
 import { SocialLink } from '@ui-kit/SocialLink';
@@ -32,7 +32,7 @@ export const SimToolbarView = ({ knownIssues, outdatedNativeSim, onOpenSettings 
 
 		{ISSUES_REPO && <ToolbarItem href={REPO_CHOOSE_NEW_ISSUE_URL} icon="bug" tooltip={i18n.t('info.bug_report')} />}
 
-		{!isNative() && <ToolbarItem href={REPO_RELEASES_URL} icon="gauge-high" tooltip={i18n.t('info.download_native_sim')} />}
+		{LOCAL_SIM_DOWNLOAD && !isNative() && <ToolbarItem href={REPO_RELEASES_URL} icon="gauge-high" tooltip={i18n.t('info.download_native_sim')} />}
 
 		<ToolbarItem testId="sim-options" icon="gear" tooltip={i18n.t('info.sim_options')} onClick={onOpenSettings} />
 

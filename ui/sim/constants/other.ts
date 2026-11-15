@@ -41,6 +41,9 @@ export const DISCORD_URL = BRAND.discordUrl;
 export const GITHUB_ORG_URL = BRAND.githubUrl;
 export const ADDON_URL = BRAND.addonUrl;
 export const PATREON_URL = BRAND.patreonUrl;
+// Whether the spec pages offer the local sim for download: the toolbar's gauge, the notice under the results
+// and the line over the bulk tab's actions.
+export const LOCAL_SIM_DOWNLOAD: boolean = BRAND.localSimDownload;
 
 export const SOCIALS = [
 	{ key: 'discord', href: DISCORD_URL, className: 'ui-social-link', icon: 'discord', tooltip: 'info.discord' },

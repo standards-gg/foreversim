@@ -17,6 +17,8 @@ export const BRAND = {
 	// and the releases API the importer reads the current version from.
 	addonUrl: 'https://github.com/standards-gg/foreversim-exporter/releases',
 	addonReleasesApi: 'https://api.github.com/repos/standards-gg/foreversim-exporter/releases/latest',
+	// The site runs in the browser only: the fork publishes no local sim, so no page offers one to download.
+	localSimDownload: false,
 	// WoWSims' Patreon until Standards.gg has its own.
 	patreonUrl: 'https://www.patreon.com/wowsims',
 	// The guild's other Forever tools and its channels, in the landing footer.

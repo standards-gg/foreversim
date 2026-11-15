@@ -23,17 +23,18 @@ Ours alone (new files, never in conflict):
 
 Upstream files with an edit of ours (each a few lines, a merge conflict here is small):
 
-| File                                                                    | The edit                                                                    |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `vite.config.mts`                                                       | imports and registers `brandHtml()` after `specPages()`                     |
-| `ui/i18n/config.ts`                                                     | lays `BRAND_STRINGS` over the English locale after init                     |
-| `ui/app/landing/LandingHeader.tsx`                                      | `BrandMark` in place of `LandingBrand`                                      |
-| `ui/app/landing/LandingPage.tsx`                                        | `BrandFooter` in place of `LandingFooter`                                   |
-| `ui/app/landing/LandingHeader.test.tsx`                                 | the brand link test expects `BRAND.url`                                     |
-| `ui/sim/constants/other.ts`                                             | `DISCORD_URL`, `GITHUB_ORG_URL`, `ADDON_URL` and `PATREON_URL` read `BRAND` |
-| `ui/styles/main.css`                                                    | imports `ui/app/brand/brand.css` after the theme                            |
-| `ui/features/import-export/components/Importer/AddonImporterDialog.tsx` | the addon link reads `ADDON_URL`                                            |
-| `ui/features/import-export/importers/addon.ts`                          | the addon version check reads `BRAND.addonReleasesApi`                      |
+| File                                                                                              | The edit                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `vite.config.mts`                                                                                 | imports and registers `brandHtml()` after `specPages()`                                                                                  |
+| `ui/i18n/config.ts`                                                                               | lays `BRAND_STRINGS` over the English locale after init                                                                                  |
+| `ui/app/landing/LandingHeader.tsx`                                                                | `BrandMark` in place of `LandingBrand`                                                                                                   |
+| `ui/app/landing/LandingPage.tsx`                                                                  | `BrandFooter` in place of `LandingFooter`                                                                                                |
+| `ui/app/landing/LandingHeader.test.tsx`                                                           | the brand link test expects `BRAND.url`                                                                                                  |
+| `ui/sim/constants/other.ts`                                                                       | `DISCORD_URL`, `GITHUB_ORG_URL`, `ADDON_URL`, `PATREON_URL` and `LOCAL_SIM_DOWNLOAD` read `BRAND`                                        |
+| `ui/app/header/SimToolbar/SimToolbar.tsx`, `ui/app/SimRunCard.tsx`, `ui/app/tabs/BulkTabBody.tsx` | the local sim download (toolbar gauge, notice under the results, line over the bulk actions) shows only when `LOCAL_SIM_DOWNLOAD` is set |
+| `ui/styles/main.css`                                                                              | imports `ui/app/brand/brand.css` after the theme                                                                                         |
+| `ui/features/import-export/components/Importer/AddonImporterDialog.tsx`                           | the addon link reads `ADDON_URL`                                                                                                         |
+| `ui/features/import-export/importers/addon.ts`                                                    | the addon version check reads `BRAND.addonReleasesApi`                                                                                   |
 
 Gone from upstream's tree: the WoWSims logo (`WoW-Simulator-Icon.png`; the tour shows the brand mark instead,
 `ui/app/SimOnboarding/SimOnboarding.tsx` reads `BRAND.logo`), the Mists of Pandaria image, and the unreferenced
@@ -50,7 +51,8 @@ WoWSims' until Standards.gg has one (`BRAND.patreonUrl`). The spec pages' header
 keeps upstream's GitHub icon on `wowsims/forever`, and the footer credits WoWSims on every landing page: the MIT
 licence asks that the notice stays with the code, and a visible link back is the fork's own rule.
 
-What the site does not do: no Google Analytics (`gtag` is a no-op), no fetch of `wowsims.com/versions.json`, no issue
+What the site does not do: no local sim download (`BRAND.localSimDownload` is off: the fork publishes no native
+builds, and upstream's releases page is not ours to send players to), no Google Analytics (`gtag` is a no-op), no fetch of `wowsims.com/versions.json`, no issue
 links in the toolbar (`VITE_GITHUB_REPOSITORY` is unset; set `GITHUB_REPOSITORY=wowsims/forever` at build time to send
 reports upstream, or the fork's name once its Issues tab is on).
 
